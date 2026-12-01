@@ -142,11 +142,7 @@ function book(src){
    else for(let g of order){let dx=g.k%32-k%32,dy=(g.k>>5)-(k>>5)
     if(dx>=0&&dx<w&&dy>=0&&dy<h)deps.add(g)}
   }
-  for(let g of deps){
-   if(!g)continue
-   if(!g.idx)low=min(low,visit(g))
-   else low=min(low,g.idx)
-  }
+  for(let g of deps)if(g)low=min(low,g.idx||visit(g))
   if(low==f.idx){let cycle=deps.has(f)||stack.at(-1)!=f,g
    do{g=stack.pop();g.idx=Infinity;if(cycle)vals[g.k]=C}while(g!=f)
   }
